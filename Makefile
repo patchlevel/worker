@@ -26,7 +26,7 @@ phpunit: vendor                                                                 
 
 .PHONY: infection
 infection: vendor                                                               ## run infection
-	XDEBUG_MODE=coverage vendor/bin/infection --threads=7
+	XDEBUG_MODE=coverage vendor/bin/infection --threads=auto
 
 .PHONY: static
 static: phpstan cs                                               ## run static analyser
