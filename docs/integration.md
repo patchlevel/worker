@@ -61,7 +61,7 @@ final class WorkerCommand
 Run it with the limits suited to your deployment:
 
 ```bash
-bin/console app:worker --time-limit=3600 --memory-limit=512MB -v
+bin/console app:worker --time-limit=3600 --memory-limit=512MB -vv
 ```
 ## Laravel
 

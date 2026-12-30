@@ -176,7 +176,7 @@ If the file cannot be written, the worker logs a warning and keeps running.
 The worker logs its lifecycle (start, iteration timings, sleep, stop reason) to the given PSR-3 logger.
 Iteration details use the `debug` level; stop reasons (limit exceeded, signal received) use `info`.
 
-With the `ConsoleLogger` from the [Symfony command example](integration.md#symfony), run the command with `-v`
+With the `ConsoleLogger` from the [Symfony command example](integration.md#symfony), run the command with `-vv`
 to see stop reasons or `-vvv` to see everything.
 
 ## Clock
