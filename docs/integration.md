@@ -5,6 +5,13 @@ so they can be configured per environment.
 
 ## Symfony
 
+In Symfony, the worker runs inside a console command. The options of the command are passed on as limits,
+and an option you leave out sets no limit. The `sleep` option sets the time between two iterations in milliseconds.
+
+The closure is the job. The worker repeats it until a limit is reached, the job calls `$stop()`
+or the process receives a signal to [shut down](getting-started.md#graceful-shutdown).
+The `ConsoleLogger` writes the log of the worker to the output of the command:
+
 ```php
 use Patchlevel\Worker\DefaultWorker;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -57,6 +64,13 @@ Run it with the limits suited to your deployment:
 bin/console app:worker --time-limit=3600 --memory-limit=512MB -v
 ```
 ## Laravel
+
+In Laravel, the worker runs inside an Artisan command. The signature defines the limits as options,
+and an option you leave out sets no limit. Artisan passes option values as strings,
+so `handle()` converts the run limit, the time limit and the sleep time to integers.
+
+The closure is the job. The worker repeats it until a limit is reached, the job calls `$stop()`
+or the process receives a signal to [shut down](getting-started.md#graceful-shutdown):
 
 ```php
 use Illuminate\Console\Attributes\Description;
